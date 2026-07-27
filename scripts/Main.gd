@@ -104,12 +104,15 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_sky() -> void:
 	sky_rect = ColorRect.new()
 	sky_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sky_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sky_layer.add_child(sky_rect)
 	sun = TextureRect.new()
 	sun.texture = TexGen.sprite("sun")
+	sun.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sky_layer.add_child(sun)
 	moon = TextureRect.new()
 	moon.texture = TexGen.sprite("moon")
+	moon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sky_layer.add_child(moon)
 	tint = CanvasModulate.new()
 	add_child(tint)

@@ -88,6 +88,7 @@ func _on_hp_changed(hp: int, max_hp: int) -> void:
 	for i in total:
 		var tr := TextureRect.new()
 		tr.texture = _heart_tex
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP
 		var filled: float = clampf((hp - i * 20) / 20.0, 0.0, 1.0)
 		tr.modulate = Color(1, 1, 1, 0.25 + 0.75 * filled)
@@ -227,6 +228,7 @@ func _build_boss_bar() -> void:
 	boss_box.add_child(boss_label)
 	boss_bar = ProgressBar.new()
 	boss_bar.custom_minimum_size = Vector2(400, 18)
+	boss_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	boss_bar.show_percentage = false
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = Color("d43f5e")

@@ -178,7 +178,9 @@ func _aim_and_use(delta: float) -> void:
 		held.rotation = lerpf(-1.9, 0.9, 1.0 - _swing_t / 0.2) * facing
 	else:
 		held.rotation = 0.0
-	if Input.is_action_pressed("use_item") and _use_cd <= 0.0:
+	# don't swing/mine through UI elements (inventory, craft buttons, ...)
+	var over_ui := get_viewport().gui_get_hovered_control() != null
+	if Input.is_action_pressed("use_item") and _use_cd <= 0.0 and not over_ui:
 		_use_current()
 
 func _use_current() -> void:
