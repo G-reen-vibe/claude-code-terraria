@@ -1,0 +1,29 @@
+; Engine configuration file.
+; Terraria-like sandbox game built in Godot 4.4
+
+config_version=5
+
+[application]
+
+config/name="Terraria (Godot Demake)"
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.4")
+config/icon="res://icon.svg"
+
+[autoload]
+
+DB="*res://scripts/autoload/DB.gd"
+TexGen="*res://scripts/autoload/TexGen.gd"
+SFX="*res://scripts/autoload/SFX.gd"
+GameState="*res://scripts/autoload/GameState.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

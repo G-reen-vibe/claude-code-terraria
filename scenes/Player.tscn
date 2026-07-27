@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/Player.gd" id="1_pl"]
+
+[node name="Player" type="Node2D"]
+z_index = 5
+script = ExtResource("1_pl")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+
+[node name="HeldItem" type="Sprite2D" parent="."]
+position = Vector2(8, -2)
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
